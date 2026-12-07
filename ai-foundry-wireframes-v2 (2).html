@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Foundry – Interface wireframes v1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#F5F6F8;--surface:#fff;--ink:#172033;--muted:#5B657A;--line:#E3E6EC;--brand:#1E3A6E;--brand-ink:#fff;--tint:#E9EEF8;--accent:#0F8B8D;--accent-tint:#DDF2F2;--ok:#1E8E5A;--warn:#B7791F;--bad:#C2413B;--shadow:0 1px 2px rgba(23,32,51,.06),0 4px 16px rgba(23,32,51,.06);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1320;--surface:#161D2E;--ink:#E8ECF4;--muted:#98A3B8;--line:#263049;--brand:#4F7CE0;--tint:#1E2B4A;--accent:#3CC3C5;--accent-tint:#12383B;--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1320;--surface:#161D2E;--ink:#E8ECF4;--muted:#98A3B8;--line:#263049;--brand:#4F7CE0;--tint:#1E2B4A;--accent:#3CC3C5;--accent-tint:#12383B;--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:12px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:-3px}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--tint);color:var(--ink)}
+nav a[aria-current="page"]{background:var(--tint);color:var(--brand)}
+.user{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 64px}
+.view{display:none}.view.on{display:block}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px;line-height:1.2}
+.sub{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;gap:20px}.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:1fr}header{padding:10px 16px}main{padding:20px 16px 48px}.user span{display:none}}
+label,.lbl{display:block;font-weight:600;font-size:13.5px;margin:0 0 6px}
+.hint{color:var(--muted);font-size:12.5px;font-weight:400}
+input[type=text],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:2px solid var(--accent-tint)}
+.f{margin-bottom:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0}
+.chips label{margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;background:var(--surface)}
+.chips input:checked+label{background:var(--tint);border-color:var(--brand);color:var(--brand);font-weight:700}
+.chips input:focus-visible+label{outline:2px solid var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--tint)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn.p:hover{filter:brightness(1.1)}
+.btn.s{padding:6px 12px;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.side h3{margin:0 0 12px;font-size:15px}
+.step{display:flex;gap:12px;margin-bottom:14px;font-size:13.5px;color:var(--muted)}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}
+.step b{color:var(--ink);display:block}
+.err{color:var(--bad);font-size:12.5px;margin-top:4px;display:none}
+.crit{padding:14px 0;border-bottom:1px solid var(--line)}.crit:last-of-type{border:0}
+.crit .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.crit .val{font-weight:800;font-size:17px;min-width:24px;text-align:right}
+.ring{width:132px;height:132px;margin:0 auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:34px;line-height:1;letter-spacing:-.02em}.ring span{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--tint);color:var(--brand);white-space:nowrap}
+.pill.ok{background:rgba(30,142,90,.14);color:var(--ok)}.pill.warn{background:rgba(183,121,31,.16);color:var(--warn)}.pill.bad{background:rgba(194,65,59,.14);color:var(--bad)}.pill.acc{background:var(--accent-tint);color:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input{max-width:260px}
+.fchip{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:inherit;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
+td small{display:block;color:var(--muted);font-size:12.5px}
+.board{display:flex;align-items:stretch;gap:2px;margin:18px 0 8px;height:12px;border-radius:99px;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi .n{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2}.kpi .l{color:var(--muted);font-size:13px}
+.kpi.hero{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}.kpi.hero .l{color:rgba(255,255,255,.8)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{padding:7px 14px;border:0;background:var(--surface);font:inherit;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tint);color:var(--brand)}
+.cat{display:grid;grid-template-columns:90px 1fr 76px;gap:12px;align-items:center;padding:9px 8px;border-radius:9px;cursor:pointer;font-size:14px;border:0;background:none;width:100%;font:inherit;color:inherit;text-align:left}
+.cat:hover,.cat[aria-pressed="true"]{background:var(--tint)}.cat .bar{height:12px}.cat b{text-align:right}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sec h2{font-size:16px;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+body{background:radial-gradient(900px 360px at 85% -80px,var(--tint),transparent 70%),var(--bg);background-attachment:fixed}
+.card{border-radius:16px}header{backdrop-filter:blur(8px)}
+.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}.next{position:static!important}}
+.hero{background:linear-gradient(135deg,var(--tint),var(--accent-tint));border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin-bottom:26px}
+.hero h1{font-size:30px}
+.facts{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.facts span{display:flex;align-items:center;gap:8px}.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.fh{font-size:15px;margin:30px 0 16px;padding-top:24px;border-top:1px solid var(--line)}.fh:first-child{margin-top:0;padding-top:0;border:0}
+input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.drop{display:block;border:1.5px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--muted);cursor:pointer;font-weight:500;margin:0}.drop:hover{border-color:var(--accent);background:var(--accent-tint)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer;margin:0}.chk input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px}
+.next{padding:36px;position:sticky;top:calc(88px + env(safe-area-inset-top,0px))}
+.next h3{font-size:21px;margin:0 0 6px}.next .lead{color:var(--muted);margin:0 0 32px}
+.tl{display:grid;gap:32px;position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.ts{display:grid;grid-template-columns:40px 1fr;gap:18px;position:relative}
+.ts .dot{width:40px;height:40px;font-size:15px;background:var(--surface);border:2px solid var(--accent)}
+.ts b{display:block;font-size:16px}.ts p{margin:3px 0 9px;color:var(--muted);font-size:14px;line-height:1.55}
+.tip{margin-top:34px;padding:16px 18px;border-radius:12px;background:var(--tint);font-size:13.5px}
+.done{text-align:center;padding:48px 32px}
+.tick{width:64px;height:64px;border-radius:50%;background:rgba(30,142,90,.14);color:var(--ok);display:grid;place-items:center;margin:0 auto 18px}
+.ref{display:inline-block;margin:10px 0 18px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--brand);font-weight:800}
+.dl{text-align:left;max-width:440px;margin:0 auto 26px;border-top:1px solid var(--line)}.dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.dl span{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></div><div>AI Foundry<small>Digital Front Door</small></div></div>
+  <nav aria-label="Main">
+    <a href="#submit" data-nav="submit">Submit a request</a>
+    <a href="#scoring" data-nav="scoring">Triage scoring</a>
+    <a href="#pipeline" data-nav="pipeline">Pipeline</a>
+    <a href="#benefits" data-nav="benefits">Benefits</a>
+  </nav>
+  <div class="user"><span>Digital Project Manager</span><div class="av">JD</div></div>
+</header>
+
+<main>
+<!-- 1 SUBMISSION -->
+<section class="view" id="v-submit" aria-labelledby="t1">
+  <div class="hero"><h1 id="t1">Submit a request</h1><p class="sub" style="margin:0 0 18px">Tell us about a manual process, spreadsheet or idea. The AI Foundry team will review it and keep you updated.</p><div class="facts"><span>Takes about 3 minutes</span><span>Reply within 3 working days</span><span>Track progress in the pipeline</span></div></div>
+  <div class="grid split">
+    <div id="formwrap"><form class="card" id="form" novalidate>
+      <h2 class="fh">About you</h2>
+      <div class="row"><div class="f"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" placeholder="e.g. Jordan Davies"><div class="err" id="e-name">Enter your name.</div></div>
+      <div class="f"><label for="mail">Work email</label><input type="email" id="mail" autocomplete="email" placeholder="name@lsbu.ac.uk"><div class="err" id="e-mail">Enter a valid email address, such as name@lsbu.ac.uk.</div></div></div>
+      <h2 class="fh">The problem</h2>
+      <div class="f"><label for="title">Request title</label><input type="text" id="title" placeholder="e.g. Replace the room-booking spreadsheet"><div class="err" id="e-title">Add a short title so we can recognise your request.</div></div>
+      <div class="f"><label for="desc">What needs improving? <span class="hint">Describe the problem, not the solution</span></label><textarea id="desc" placeholder="Who does this today, and what goes wrong?"></textarea><div class="err" id="e-desc">Describe the problem in a sentence or two.</div></div>
+      <div class="row">
+        <div class="f"><label for="dept">Department</label><select id="dept"><option>HR</option><option>Estates</option><option>Finance</option><option>Procurement</option><option>Legal</option><option>IT / Digital</option></select></div>
+        <div class="f"><label for="cat">Type of opportunity</label><select id="cat"><option>Automation</option><option>AI solution</option><option>Digital application</option><option>Reporting and dashboards</option></select></div>
+      </div>
+      <div class="f"><span class="lbl">How is it done today?</span>
+        <div class="chips" id="how"><input type="radio" name="how" id="h1" checked><label for="h1">Spreadsheet</label><input type="radio" name="how" id="h2"><label for="h2">Email</label><input type="radio" name="how" id="h3"><label for="h3">Paper forms</label><input type="radio" name="how" id="h4"><label for="h4">Another system</label></div></div>
+      <div class="f"><label for="hrs">Time spent each week: <b id="hrsv">10 hours</b></label><input type="range" id="hrs" min="1" max="60" value="10"></div>
+      <div class="f"><span class="lbl">How urgent is it?</span>
+        <div class="chips"><input type="radio" name="urg" id="u1"><label for="u1">Nice to have</label><input type="radio" name="urg" id="u2" checked><label for="u2">Important</label><input type="radio" name="urg" id="u3"><label for="u3">Time-critical</label></div></div>
+      <h2 class="fh">The impact</h2>
+      <div class="row"><div class="f"><label for="aff">Who is affected?</label><select id="aff"><option>Just me</option><option>My team</option><option>My whole department</option><option>Several departments</option><option>Students</option></select></div>
+      <div class="f"><label for="bcsel">Main benefit you expect</label><select id="bcsel"><option>Efficiency</option><option>Financial</option><option>Service</option><option>Risk</option><option>Data</option><option>Strategic</option></select></div></div>
+      <div class="f"><span class="lbl">Systems involved <span class="hint">Choose all that apply</span></span><div class="chips" id="sys"><input type="checkbox" id="s1" value="Excel"><label for="s1">Excel</label><input type="checkbox" id="s2" value="Email"><label for="s2">Email</label><input type="checkbox" id="s3" value="SharePoint"><label for="s3">SharePoint</label><input type="checkbox" id="s4" value="Teams"><label for="s4">Teams</label><input type="checkbox" id="s5" value="Student records"><label for="s5">Student records</label><input type="checkbox" id="s6" value="Finance system"><label for="s6">Finance system</label></div></div>
+      <div class="f"><label for="succ">What would success look like? <span class="hint">Optional</span></label><textarea id="succ" placeholder="e.g. Approvals take minutes, not days"></textarea></div>
+      <div class="f"><span class="lbl">Attach an example <span class="hint">Optional. Use test or anonymised data only</span></span><label class="drop" for="file"><input type="file" id="file" hidden><span id="fname">Choose a file to attach</span></label></div>
+      <div class="f" style="margin-top:24px"><label class="chk"><input type="checkbox" id="ok"><span>I’m happy for the AI Foundry team to contact me about this request.</span></label><div class="err" id="e-ok">Tick this box so we know we can reply to you.</div></div>
+      <div class="actions"><button class="btn p" type="submit">Submit request</button><button class="btn" type="reset" id="reset">Clear form</button></div>
+    </form><div class="card done" id="done" style="display:none"></div></div>
+    <aside class="card next">
+      <h3>What happens next</h3>
+      <p class="lead">Every request follows the same four stages, and you can see where yours is at any time.</p>
+      <div class="tl">
+        <div class="ts"><div class="dot">1</div><div><b>Triage</b><p>We score your request on strategic fit, benefit, complexity, resources and speed to value.</p><span class="pill acc">Within 3 working days</span></div></div>
+        <div class="ts"><div class="dot">2</div><div><b>Backlog</b><p>Accepted requests are ranked in the prioritised backlog, visible to everyone in the pipeline.</p><span class="pill">Ranked by score</span></div></div>
+        <div class="ts"><div class="dot">3</div><div><b>Delivery</b><p>An AI Foundry Engineer works with you to design, build and test the solution.</p><span class="pill">Scheduled by priority</span></div></div>
+        <div class="ts"><div class="dot">4</div><div><b>Benefits</b><p>We measure the time and cost saved, then report it to you and the Finance and Infrastructure Panel.</p><span class="pill ok">After go-live</span></div></div>
+      </div>
+      <div class="tip">You will get an update at each stage. Questions in the meantime? Ask the Digital Project Manager.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- 2 SCORING -->
+<section class="view" id="v-scoring" aria-labelledby="t2">
+  <h1 id="t2">Triage scoring</h1>
+  <p class="sub">Score each request against the Foundry’s five criteria. The total sets its place in the backlog.</p>
+  <div class="grid two">
+    <div class="card">
+      <div class="f"><label for="pick">Request being scored</label><select id="pick"></select></div>
+      <div id="sum" class="f" style="color:var(--muted)"></div>
+      <div id="crits"></div>
+    </div>
+    <aside class="card side" style="align-self:start">
+      <div class="ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352" style="transition:stroke-dashoffset .3s"/></svg><div><b id="tot">0</b><span>out of 100</span></div></div>
+      <p style="text-align:center;margin:0 0 18px"><span class="pill" id="band">Medium priority</span></p>
+      <div class="f"><label for="notes">Reviewer notes</label><textarea id="notes" placeholder="Why this score?" style="min-height:72px"></textarea></div>
+      <div class="actions" style="flex-direction:column">
+        <button class="btn p" data-dec="Backlog">Accept to backlog</button>
+        <button class="btn" data-dec="Triage">Hold for more detail</button>
+        <button class="btn" data-dec="Declined">Decline request</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 3 PIPELINE -->
+<section class="view" id="v-pipeline" aria-labelledby="t3">
+  <h1 id="t3">Pipeline</h1>
+  <p class="sub">Every request, from first idea to delivered benefit. Select a row to score or review it.</p>
+  <div class="card">
+    <div class="tools"><input type="text" id="q" placeholder="Search requests" aria-label="Search requests"><div class="chips" id="fchips" style="gap:6px"></div><button class="btn p s" id="new" style="margin-left:auto">New request</button></div>
+    <div class="board" id="board" aria-hidden="true"></div>
+    <div class="tw"><table><thead><tr><th>Request</th><th>Department</th><th>Status</th><th>Score</th><th>Est. benefit</th><th>Owner</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="empty" style="display:none;text-align:center;color:var(--muted);padding:24px">No requests match. Clear the search or choose another status.</p>
+  </div>
+</section>
+
+<!-- 4 BENEFITS -->
+<section class="view" id="v-benefits" aria-labelledby="t4">
+  <div class="sec"><div><h1 id="t4">Benefits dashboard</h1><p class="sub" style="margin:0">The rolling benefits total reported to the Finance and Infrastructure Panel.</p></div>
+    <div class="seg" role="group" aria-label="Benefit scope"><button aria-pressed="true" data-scope="live">Delivered</button><button aria-pressed="false" data-scope="all">Include pipeline</button></div></div>
+  <div class="kpis" style="margin-top:20px">
+    <div class="card kpi hero"><div class="n" id="k1"></div><div class="l">Rolling benefits total</div></div>
+    <div class="card kpi"><div class="n" id="k2"></div><div class="l">Hours saved each month</div></div>
+    <div class="card kpi"><div class="n" id="k3"></div><div class="l">Solutions delivered</div></div>
+    <div class="card kpi"><div class="n" id="k4"></div><div class="l">Requests in pipeline</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><div class="sec"><h2>Benefit by category</h2><span class="hint">Select a category to see what drives it</span></div><div id="cats"></div></div>
+    <div class="card"><div class="sec"><h2>Rolling total, last 6 months</h2></div>
+      <svg viewBox="0 0 300 140" width="100%" role="img" aria-label="Rolling benefits trend rising over six months"><g stroke="var(--line)"><line x1="10" y1="20" x2="290" y2="20"/><line x1="10" y1="65" x2="290" y2="65"/><line x1="10" y1="110" x2="290" y2="110"/></g><path d="M10 108 L66 98 L122 84 L178 70 L234 44 L290 24 L290 110 L10 110Z" fill="var(--accent-tint)"/><path d="M10 108 L66 98 L122 84 L178 70 L234 44 L290 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g fill="var(--muted)" font-size="10" text-anchor="middle"><text x="10" y="128">May</text><text x="66" y="128">Jun</text><text x="122" y="128">Jul</text><text x="178" y="128">Aug</text><text x="234" y="128">Sep</text><text x="290" y="128">Oct</text></g></svg>
+      <div style="margin-top:14px" id="drv"></div></div>
+  </div>
+</section>
+<p class="note">AI Foundry interface wireframes, version 2. Sample data only.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CR=[["Strategic alignment","Fits LSBU’s priorities",25],["Benefit potential","Time, cost or service gain",30],["Low complexity","5 means simple to deliver",15],["Resource needs","5 means few people needed",15],["Speed to value","5 means quick results",15]];
+const ST=["Submitted","Triage","Backlog","In delivery","Delivered","Declined"];
+let R=[
+{id:"AF-014",t:"Replace HR onboarding spreadsheet",d:"HR",c:"Automation",s:"Delivered",sc:[5,4,4,4,5],b:42000,bc:"Efficiency",o:"A. Rahman",h:120},
+{id:"AF-017",t:"Automate purchase order approvals",d:"Procurement",c:"Automation",s:"Delivered",sc:[4,4,3,4,4],b:28000,bc:"Financial",o:"A. Rahman",h:64},
+{id:"AF-021",t:"Student enquiries AI assistant",d:"IT / Digital",c:"AI solution",s:"In delivery",sc:[5,5,2,2,3],b:65000,bc:"Service",o:"M. Chen",h:150},
+{id:"AF-023",t:"Contract register with audit trail",d:"Legal",c:"Digital application",s:"Backlog",sc:[4,3,3,3,3],b:18000,bc:"Risk",o:"Unassigned",h:30},
+{id:"AF-026",t:"Estates fault reporting dashboard",d:"Estates",c:"Reporting and dashboards",s:"Backlog",sc:[3,4,4,4,4],b:22000,bc:"Data",o:"Unassigned",h:40},
+{id:"AF-028",t:"Finance month-end reconciliation",d:"Finance",c:"Automation",s:"Triage",sc:[4,5,2,3,2],b:54000,bc:"Efficiency",o:"Unassigned",h:90},
+{id:"AF-029",t:"Hackathon idea tracker",d:"IT / Digital",c:"Digital application",s:"Submitted",sc:[3,2,4,5,4],b:9000,bc:"Strategic",o:"Unassigned",h:12}];
+const BC=["Efficiency","Financial","Service","Risk","Data","Strategic"];
+const score=r=>Math.round(r.sc.reduce((a,v,i)=>a+v*CR[i][2],0)/5);
+const band=v=>v>=75?["High priority","ok"]:v>=55?["Medium priority","warn"]:["Low priority","bad"];
+const gbp=n=>"£"+n.toLocaleString("en-GB");
+const sp=s=>({Submitted:"",Triage:"warn","Backlog":"acc","In delivery":"","Delivered":"ok",Declined:"bad"})[s];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.x);toast.x=setTimeout(()=>t.classList.remove("on"),2600)}
+/* routing */
+const V=["submit","scoring","pipeline","benefits"];
+function route(){let h=location.hash.slice(1);if(!V.includes(h))h="submit";
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+h));
+ $$("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.nav===h)||(a.removeAttribute("aria-current")));
+ $$("nav a").forEach(a=>{if(a.dataset.nav===h)a.setAttribute("aria-current","page")});
+ if(h==="scoring")drawScore();if(h==="pipeline")drawPipe();if(h==="benefits")drawBen();scrollTo(0,0)}
+addEventListener("hashchange",route);
+/* submission */
+$("#hrs").oninput=e=>$("#hrsv").textContent=e.target.value+" hours";
+let seq=31;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+$("#file").onchange=e=>$("#fname").textContent=e.target.files[0]?e.target.files[0].name:"Choose a file to attach";
+$("#form").onreset=()=>{$("#hrsv").textContent="10 hours";$("#fname").textContent="Choose a file to attach";$$(".err").forEach(x=>x.style.display="none")};
+$("#form").onsubmit=e=>{e.preventDefault();
+ const g=i=>$("#"+i).value.trim(),chk=(k,ok)=>{$("#e-"+k).style.display=ok?"none":"block";return !!ok};
+ const v=[chk("name",g("name")),chk("mail",/\S+@\S+\.\S+/.test(g("mail"))),chk("title",g("title")),chk("desc",g("desc")),chk("ok",$("#ok").checked)];
+ if(v.includes(false)){$$(".err").find(x=>x.style.display==="block").scrollIntoView({block:"center",behavior:"smooth"});return}
+ const h=+$("#hrs").value,id="AF-0"+(seq++),urg=$("input[name=urg]:checked").nextElementSibling.textContent,sys=$$("#sys input:checked").map(x=>x.value),mail=esc(g("mail"));
+ const r={id,t:esc(g("title")),d:$("#dept").value,c:$("#cat").value,s:"Submitted",sc:[3,3,3,3,3],b:h*52*35,bc:$("#bcsel").value,o:"Unassigned",h:h*4,req:esc(g("name"))};
+ R.unshift(r);
+ $("#done").innerHTML=`<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 style="margin:0;font-size:22px">Request submitted</h2><div class="ref">${id}</div><p class="sub" style="margin:0 auto 24px">Thanks, ${r.req.split(" ")[0]}. We will send updates to ${mail}.</p><div class="dl"><div><span>Request</span><b>${r.t}</b></div><div><span>Department</span><b>${r.d}</b></div><div><span>Urgency</span><b>${urg}</b></div><div><span>Time spent</span><b>${h} hours a week</b></div>${sys.length?`<div><span>Systems</span><b>${sys.join(", ")}</b></div>`:""}</div><div class="actions" style="justify-content:center"><button class="btn p" id="gopipe" type="button">View in pipeline</button><button class="btn" id="again" type="button">Submit another request</button></div>`;
+ e.target.reset();$("#form").style.display="none";$("#done").style.display="block";scrollTo(0,0);toast("Request submitted. Reference "+id);
+ $("#gopipe").onclick=()=>location.hash="#pipeline";
+ $("#again").onclick=()=>{$("#done").style.display="none";$("#form").style.display="block";scrollTo(0,0)}};
+/* scoring */
+let cur=null;
+function drawScore(){const p=$("#pick");p.innerHTML=R.filter(r=>r.s!=="Delivered"&&r.s!=="Declined").map(r=>`<option value="${r.id}">${r.id} · ${r.t}</option>`).join("");
+ if(!cur||!R.find(r=>r.id===cur&&r.s!=="Delivered"&&r.s!=="Declined"))cur=(R.find(r=>r.s==="Triage")||R.find(r=>r.s==="Submitted")||R[0]).id;p.value=cur;paintScore()}
+function paintScore(){const r=R.find(x=>x.id===cur);if(!r)return;
+ $("#sum").innerHTML=`<span class="pill ${sp(r.s)}">${r.s}</span> &nbsp;${r.d} · ${r.c} · est. ${gbp(r.b)} a year`;
+ $("#crits").innerHTML=CR.map((c,i)=>`<div class="crit"><div class="top"><div><label for="c${i}" style="margin:0">${c[0]} <span class="hint">weight ${c[2]}%</span></label><span class="hint">${c[1]}</span></div><div class="val" id="v${i}">${r.sc[i]}</div></div><input type="range" id="c${i}" min="1" max="5" value="${r.sc[i]}" data-i="${i}"></div>`).join("");
+ $$("#crits input").forEach(x=>x.oninput=()=>{r.sc[x.dataset.i]=+x.value;$("#v"+x.dataset.i).textContent=x.value;total(r)});total(r)}
+function total(r){const v=score(r),b=band(v);$("#tot").textContent=v;$("#arc").style.strokeDashoffset=352-352*v/100;const e=$("#band");e.textContent=b[0];e.className="pill "+b[1]}
+$("#pick").onchange=e=>{cur=e.target.value;paintScore()};
+$$("[data-dec]").forEach(b=>b.onclick=()=>{const r=R.find(x=>x.id===cur);r.s=b.dataset.dec;toast(r.id+" moved to "+r.s);location.hash="#pipeline"});
+/* pipeline */
+let F="All";
+function drawPipe(){const q=$("#q").value.toLowerCase();
+ $("#fchips").innerHTML=["All",...ST.slice(0,5)].map(s=>`<button class="fchip" aria-pressed="${F===s}" data-f="${s}">${s} ${s==="All"?R.length:R.filter(r=>r.s===s).length}</button>`).join("");
+ $$(".fchip").forEach(b=>b.onclick=()=>{F=b.dataset.f;drawPipe()});
+ const L=R.filter(r=>(F==="All"||r.s===F)&&(r.t+r.d+r.id).toLowerCase().includes(q));
+ $("#rows").innerHTML=L.map(r=>{const v=score(r);return`<tr tabindex="0" data-id="${r.id}"><td><b>${r.t}</b><small>${r.id} · ${r.c}${r.req?" · "+r.req:""}</small></td><td>${r.d}</td><td><span class="pill ${sp(r.s)}">${r.s}</span></td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="width:70px"><i style="width:${v}%"></i></div><b>${v}</b></div></td><td>${gbp(r.b)}</td><td>${r.o}</td></tr>`}).join("");
+ $("#empty").style.display=L.length?"none":"block";
+ const col=["#8FA3C7","var(--warn)","var(--accent)","var(--brand)","var(--ok)"];
+ $("#board").innerHTML=ST.slice(0,5).map((s,i)=>{const n=R.filter(r=>r.s===s).length;return n?`<div title="${s}: ${n}" style="flex:${n};background:${col[i]}"></div>`:""}).join("");
+ $$("#rows tr").forEach(t=>{const go=()=>{cur=t.dataset.id;const r=R.find(x=>x.id===cur);if(r.s==="Delivered"||r.s==="Declined"){toast(r.id+" is "+r.s.toLowerCase()+". Scoring is closed.");return}location.hash="#scoring"};t.onclick=go;t.onkeydown=e=>{if(e.key==="Enter")go()}})}
+$("#q").oninput=drawPipe;$("#new").onclick=()=>location.hash="#submit";
+/* benefits */
+let scope="live",bsel=null;
+function drawBen(){const L=R.filter(r=>scope==="live"?r.s==="Delivered":!["Declined","Submitted"].includes(r.s));
+ const tot=L.reduce((a,r)=>a+r.b,0),by=BC.map(c=>L.filter(r=>r.bc===c).reduce((a,r)=>a+r.b,0)),mx=Math.max(...by,1);
+ $("#k1").textContent=gbp(tot);$("#k2").textContent=L.reduce((a,r)=>a+r.h,0).toLocaleString("en-GB");
+ $("#k3").textContent=R.filter(r=>r.s==="Delivered").length;$("#k4").textContent=R.filter(r=>!["Delivered","Declined"].includes(r.s)).length;
+ $("#cats").innerHTML=BC.map((c,i)=>`<button class="cat" data-c="${c}" aria-pressed="${bsel===c}"><span>${c}</span><span class="bar"><i style="width:${by[i]/mx*100}%"></i></span><b>${gbp(by[i])}</b></button>`).join("");
+ $$(".cat").forEach(b=>b.onclick=()=>{bsel=bsel===b.dataset.c?null:b.dataset.c;drawBen()});
+ const D=(bsel?L.filter(r=>r.bc===bsel):L).sort((a,b)=>b.b-a.b).slice(0,4);
+ $("#drv").innerHTML=`<div class="lbl" style="margin-bottom:8px">${bsel?bsel+" contributors":"Top contributors"}</div>`+(D.length?D.map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px"><span>${r.t}</span><b>${gbp(r.b)}</b></div>`).join(""):`<span class="hint">Nothing delivered in this category yet. Try “Include pipeline”.</span>`)}
+$$("[data-scope]").forEach(b=>b.onclick=()=>{scope=b.dataset.scope;$$("[data-scope]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawBen()});
+route();
+</script>
+</body>
+</html>
